@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JPFlow | Java event ingestion | Jeffrey Plewak LLC</title><style>body{background:#edf2f0;margin:12px}#jpflow{--ink:#102e36;--sea:#00685b;--line:#c6d8d4;max-width:1060px;margin:28px auto 42px;scroll-margin-top:100px;color:var(--ink);background:#fafcf9;border:1px solid var(--line);border-radius:20px;overflow:hidden;font:16px/1.45 Arial,sans-serif;text-align:left}
+#jpflow *{box-sizing:border-box}
+#jpflow :is(p,h2,h3,fieldset){margin:0;padding:0;border:0;color:inherit}
+#jpflow .jpTop{background:#102e36;color:white;padding:26px 34px 30px}
+#jpflow .jpBrand,#jpflow .jpEnd{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#jpflow .jpBrand{color:#a3eed8;font:bold 12px/1.4 monospace;letter-spacing:1.3px}
+#jpflow h2{font:600 clamp(28px,4.3vw,48px)/1.09 Georgia,serif;letter-spacing:-1px;margin:20px 0 12px;max-width:860px}
+#jpflow .jpTop p{color:#d9e9ec;font-size:17px;max-width:740px}
+#jpflow .jpBody{padding:24px 34px}
+#jpflow fieldset{min-width:0}
+#jpflow legend{font-weight:bold;margin-bottom:10px;padding:0;font-size:15px}
+#jpflow .jpPick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#jpflow label{cursor:pointer;background:#e6eeeb;color:#1b4140;border-radius:8px;padding:12px;text-align:center;font-weight:700;font-size:15px;position:relative}
+#jpflow input{appearance:auto;position:absolute;opacity:0}
+#jpflow label:has(:checked){color:white;background:var(--sea)}
+#jpflow label:focus-within,#jpflow label:hover{outline:2px solid #d78839;outline-offset:2px}
+#jpflow .jpState{display:none;grid-template-columns:1fr 1fr;gap:25px;margin:20px 0 16px}
+#jpflow:has(#jp1:checked) .jpA,#jpflow:has(#jp2:checked) .jpB,#jpflow:has(#jp3:checked) .jpC{display:grid}
+#jpflow .jpTrace{border:1px solid var(--line);border-radius:10px;padding:5px 16px;background:white}
+#jpflow .jpTrace div{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;padding:12px 0}
+#jpflow .jpTrace div+div{border-top:1px solid var(--line)}
+#jpflow code{color:#3c5d63;background:none;padding:0;font-size:14px}
+#jpflow .jpTrace b{color:var(--sea);font-size:14px}
+#jpflow .jpC .jpTrace b{color:#994414}
+#jpflow .jpStory{align-self:center}
+#jpflow h3{font:bold 23px/1.18 Arial,sans-serif;margin-bottom:9px;letter-spacing:-.6px}
+#jpflow .jpStory p{font-size:16px}
+#jpflow .jpStats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border-block:1px solid var(--line);padding:15px 0;color:#3c5d63;font-size:14px}
+#jpflow .jpStats strong{display:block;color:var(--ink);font:bold 26px/1.3 Arial,sans-serif}
+#jpflow .jpEnd{margin-top:16px;font-size:14px}
+#jpflow a{color:#00594d;text-decoration:underline;text-underline-offset:3px;font-weight:bold}
+#jpflow .jpEnd p{font-size:13px;color:#456269}
+@media(max-width:680px){#jpflow .jpTop,#jpflow .jpBody{padding:20px 16px}#jpflow .jpState{grid-template-columns:1fr;gap:15px}#jpflow label{font-size:13px;padding:11px 3px}#jpflow .jpStats strong{font-size:19px}#jpflow .jpStats{font-size:12px;gap:8px}#jpflow .jpTrace div{flex-wrap:wrap}#jpflow .jpBrand{font-size:10px}}
+</style></head><body><main><section id="jpflow" aria-labelledby="jpTitle">
+<div class="jpTop"><div class="jpBrand"><span>JPFLOW   /   EVENT INGESTION</span><span>JAVA 21   ·   SPRING BOOT   ·   POSTGRESQL</span></div>
+<h2 id="jpTitle">What happens when the same file arrives twice?</h2>
+<p>Follow a warehouse shipment through a retry and a conflicting update. Explore recorded results from a local test with synthetic data.</p></div>
+<div class="jpBody"><fieldset><legend>Choose a scenario</legend><div class="jpPick"><label><input type="radio" id="jp1" name="jpScenario" />First import</label><label><input type="radio" id="jp2" name="jpScenario" checked />Replay file</label><label><input type="radio" id="jp3" name="jpScenario" />Change an event</label></div></fieldset><div aria-live="polite"><div class="jpState jpA"><div class="jpTrace"><div><code>E-101</code><span>Packed</span><b>Inserted</b></div><div><code>E-102</code><span>Shipped</span><b>Inserted</b></div><div><code>E-103</code><span>Packed</span><b>Inserted</b></div></div><div class="jpStory"><h3>3 events saved</h3><p>A warehouse sends two updates for order 41 and one for order 42. Each event has a unique ID. The database commits all three together.</p></div></div><div class="jpState jpB"><div class="jpTrace"><div><code>E-101</code><span>Packed</span><b>Duplicate</b></div><div><code>E-102</code><span>Shipped</span><b>Duplicate</b></div><div><code>E-103</code><span>Packed</span><b>Duplicate</b></div></div><div class="jpStory"><h3>0 extra rows</h3><p>The sender retries the same file. JPFlow checks the stored values for each event. All three match, so the database still holds three events.</p></div></div><div class="jpState jpC"><div class="jpTrace"><div><code>E-102</code><span>Shipped</span><b>Original</b></div><div><code>E-102</code><span>Cancelled</span><b>Conflict</b></div><div><code>E-104</code><span>Shipped</span><b>Rolled back</b></div></div><div class="jpStory"><h3>The whole batch rolls back</h3><p>E-102 already says “shipped.” A second file says “cancelled” for that same ID. JPFlow rejects the batch, including new event E-104. The original three rows stay intact.</p></div></div></div><div class="jpStats"><div><strong>100,000</strong>events per load trial</div><div><strong>0</strong>extra rows per replay</div><div><strong>830 ms</strong>median replay time</div></div>
+<div class="jpEnd"><p>Three local trials · CSV parsing through commit · JVM startup excluded</p><a href="https://github.com/carcodez1/carcodez1/tree/main/jpflow">See tests and raw timings</a></div></div></section></main></body></html>

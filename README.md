@@ -1,6 +1,14 @@
-# Hi, I'm Jeffrey R. Plewak
+# Jeffrey R. Plewak
 
-I'm a senior software engineer focused on Python data engineering, retrieval evaluation, and reliable backend and cloud services. My applied AI work centers on model safety, measurable retrieval quality, and tracing how a system reached an answer.
+**Senior Software Engineer & Platform Architect**
+
+I design and build AI and cloud platforms. My work spans Python, AWS, GCP and distributed systems, with a focus on reliable data pipelines and AI answers that can be checked against their sources.
+
+### [JPFlow · Java 21, Spring Boot and PostgreSQL](https://github.com/carcodez1/carcodez1/tree/main/jpflow)
+
+What happens when the same shipment file arrives twice? Across three local trials, each replay of 100,000 synthetic events inserted **zero extra rows**. A conflicting update rolled back the batch.
+
+[Explore the three scenarios](https://github.com/carcodez1/carcodez1/tree/main/jpflow) · [Review the timings](https://github.com/carcodez1/carcodez1/blob/main/jpflow/results.csv)
 
 ## Selected Public Work
 

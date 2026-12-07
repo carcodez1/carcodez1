@@ -1,0 +1,21 @@
+JPFlow | local Java verification | 2026-12-07
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.013 s -- in io.jpflow.ImportTest
+openjdk version "21.0.13.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)
+postgres (PostgreSQL) 16.15 (Homebrew)
+COMMITTED inserted=3 duplicates=0 elapsed_ms=19
+COMMITTED inserted=0 duplicates=3 elapsed_ms=18
+CONFLICT batch rolled back
+E-101|packed
+E-102|shipped
+E-103|packed
+Trial 1
+COMMITTED inserted=100000 duplicates=0 elapsed_ms=1066
+COMMITTED inserted=0 duplicates=100000 elapsed_ms=830
+Trial 2
+COMMITTED inserted=100000 duplicates=0 elapsed_ms=987
+COMMITTED inserted=0 duplicates=100000 elapsed_ms=737
+Trial 3
+COMMITTED inserted=100000 duplicates=0 elapsed_ms=1023
+COMMITTED inserted=0 duplicates=100000 elapsed_ms=864

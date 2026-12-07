@@ -1,0 +1,7 @@
+trial,operation,input_rows,inserted,duplicates,elapsed_ms
+1,load,100000,100000,0,1066
+1,replay,100000,0,100000,830
+2,load,100000,100000,0,987
+2,replay,100000,0,100000,737
+3,load,100000,100000,0,1023
+3,replay,100000,0,100000,864
